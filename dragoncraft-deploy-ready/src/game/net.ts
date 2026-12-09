@@ -8,14 +8,27 @@ export interface NetSession {
   name: string;
 }
 
+export const MP_URL = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/api/mp";
+
+const OFFLINE_HINT =
+  "Máy chủ multiplayer chưa sẵn sàng (bản demo này chỉ chơi được 1 người). Muốn chơi cùng bạn bè, hãy deploy lên Render miễn phí theo hướng dẫn trong README.";
+
 async function post(body: Record<string, unknown>) {
-  const res = await fetch("/api/mp", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const data = await res.json().catch(() => ({ error: "Lỗi mạng" }));
-  if (!res.ok) throw new Error((data as { error?: string }).error || "Lỗi mạng");
+  let res: Response;
+  try {
+    res = await fetch(MP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new Error("Không kết nối được máy chủ. " + OFFLINE_HINT);
+  }
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data) {
+    const serverErr = data && typeof data === "object" ? (data as { error?: string }).error : undefined;
+    throw new Error(serverErr || OFFLINE_HINT);
+  }
   return data as Record<string, unknown>;
 }
 

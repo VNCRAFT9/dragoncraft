@@ -11,7 +11,10 @@ Game voxel 3D sinh tồn kiểu RLCraft **chơi ngay trên trình duyệt** — 
 
 ## ▶️ Chơi ngay
 
-Mở đường link đã deploy (xem mục bên dưới) bằng trình duyệt bất kỳ:
+- 🌐 **Bản demo công khai (GitHub Pages)**: [https://vncraft9.github.io/dragoncraft/](https://vncraft9.github.io/dragoncraft/) — mở được trên mọi thiết bị, chia sẻ link cho bạn bè thoải mái (chơi 1 người; multiplayer cần máy chủ riêng — xem mục bên dưới).
+- 🔗 **Link máy chủ riêng (Render)**: sau khi deploy theo hướng dẫn dưới, bạn sẽ có link `dragoncraft-xxxx.onrender.com` đầy đủ multiplayer để gửi bạn bè.
+
+Mở đường link bằng trình duyệt bất kỳ:
 
 | Thiết bị | Cách chơi |
 |---|---|
