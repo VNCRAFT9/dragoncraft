@@ -36,7 +36,7 @@ jobs:
         run: |
           rm -rf src/app/api
           NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=/dragoncraft npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dragoncraft-deploy-ready/out
       - id: deployment
