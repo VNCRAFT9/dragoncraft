@@ -130,7 +130,7 @@ export default function Home() {
   return (
     <main
       className="min-h-screen w-full overflow-y-auto bg-slate-950 text-white"
-      style={{ backgroundImage: "linear-gradient(rgba(5,8,20,0.55),rgba(5,8,20,0.9)), url(/images/hero.jpg)", backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}
+      style={{ backgroundImage: `linear-gradient(rgba(5,8,20,0.55),rgba(5,8,20,0.9)), url(${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/hero.jpg)`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}
     >
       <div className="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-6 md:py-10">
         <header className="text-center">

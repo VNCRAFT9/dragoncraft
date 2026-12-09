@@ -6,7 +6,7 @@ import { I, ITEMS, RECIPES, itemDef, rollLoot } from "./items";
 import { buildChunk } from "./mesher";
 import { MOB_INFO, Mob, MobCtx, Target, makeMob, syncModel, updateMob } from "./mobs";
 import { DRAGON_NAMES, MobKind, Model, animateModel, createModel, makeNameTag } from "./models";
-import { NetSession, netSync } from "./net";
+import { MP_URL, NetSession, netSync } from "./net";
 import { hash3, mulberry32 } from "./noise";
 import { Body, moveBody, newBody } from "./physics";
 import { STRUCT_NAMES } from "./structures";
@@ -1803,7 +1803,7 @@ export class Engine {
     this.save();
     if (this.net) {
       try {
-        void fetch("/api/mp", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "leave", room: this.net.room, pid: this.net.pid }) });
+        void fetch(MP_URL, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "leave", room: this.net.room, pid: this.net.pid }) });
       } catch {
         /* ignore */
       }
