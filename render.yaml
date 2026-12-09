@@ -1,0 +1,12 @@
+# DragonCraft — Render Blueprint (miễn phí)
+# Dùng khi kết nối repo với Render: https://dashboard.render.com/blueprints
+services:
+  - type: web
+    name: dragoncraft
+    runtime: node
+    rootDir: dragoncraft-deploy-ready
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    autoDeploy: true
