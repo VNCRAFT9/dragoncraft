@@ -5,6 +5,16 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "DRAGONCRAFT — Sinh tồn rồng & tháp kiểu RLCraft",
   description: "Game voxel 3D sinh tồn trên trình duyệt: rồng, tháp, lâu đài, thế giới ngẫu nhiên, chơi cùng bạn bè, hỗ trợ điện thoại.",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/images/apple-touch-icon.png" }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "DragonCraft",
+    statusBarStyle: "black-translucent",
+  },
 };
 
 export const viewport: Viewport = {
@@ -12,6 +22,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
+  viewportFit: "cover",
   themeColor: "#050814",
 };
 

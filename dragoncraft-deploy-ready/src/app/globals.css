@@ -13,3 +13,12 @@ canvas {
   display: block;
   outline: none;
 }
+
+/* Chống zoom tự động của iOS/Android khi chạm vào ô nhập liệu */
+@media (max-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}

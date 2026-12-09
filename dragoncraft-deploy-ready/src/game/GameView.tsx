@@ -313,7 +313,7 @@ export default function GameView({ config, onExit }: { config: GameConfig; onExi
             setStickPos(null);
           }}
         >
-          {!stickPos && <div className="absolute bottom-10 left-10 h-28 w-28 rounded-full border-2 border-white/25 bg-white/5" />}
+          {!stickPos && <div className="absolute h-28 w-28 rounded-full border-2 border-white/25 bg-white/5" style={{ bottom: "calc(2.5rem + env(safe-area-inset-bottom))", left: "calc(2.5rem + env(safe-area-inset-left))" }} />}
         </div>
       )}
       {touch && stickPos && (
@@ -342,7 +342,10 @@ export default function GameView({ config, onExit }: { config: GameConfig; onExi
 
       {/* top-left info */}
       {hud && (
-        <div className="pointer-events-none absolute left-2 top-2 z-[4] max-w-[46%] text-[11px] leading-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] sm:text-xs">
+        <div
+          className="pointer-events-none absolute z-[4] max-w-[46%] text-[11px] leading-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] sm:text-xs"
+          style={{ left: "calc(0.5rem + env(safe-area-inset-left))", top: "calc(0.5rem + env(safe-area-inset-top))" }}
+        >
           <div className="font-bold">
             Ngày {hud.day} · {hud.clock} {hud.night ? "🌙" : "☀️"}
           </div>
@@ -373,7 +376,7 @@ export default function GameView({ config, onExit }: { config: GameConfig; onExi
       )}
 
       {/* top-right: players + buttons */}
-      <div className="absolute right-2 top-2 z-[6] flex flex-col items-end gap-1">
+      <div className="absolute z-[6] flex flex-col items-end gap-1" style={{ right: "calc(0.5rem + env(safe-area-inset-right))", top: "calc(0.5rem + env(safe-area-inset-top))" }}>
         <div className="flex gap-1.5">
           {config.net && (
             <button
@@ -420,7 +423,7 @@ export default function GameView({ config, onExit }: { config: GameConfig; onExi
 
       {/* boss bar */}
       {hud?.boss && (
-        <div className="pointer-events-none absolute left-1/2 top-2 z-[4] w-[44%] max-w-md -translate-x-1/2 text-center">
+        <div className="pointer-events-none absolute left-1/2 z-[4] w-[44%] max-w-md -translate-x-1/2 text-center" style={{ top: "calc(0.5rem + env(safe-area-inset-top))" }}>
           <div className="text-xs font-bold text-white drop-shadow">🐉 {hud.boss.name}</div>
           <div className="h-3 overflow-hidden rounded border border-black bg-black/60">
             <div className="h-full bg-gradient-to-r from-purple-700 to-red-500" style={{ width: (hud.boss.hp / hud.boss.max) * 100 + "%" }} />
@@ -441,7 +444,7 @@ export default function GameView({ config, onExit }: { config: GameConfig; onExi
 
       {/* bottom: stats + hotbar */}
       {hud && (
-        <div className="pointer-events-none absolute bottom-1 left-1/2 z-[5] flex -translate-x-1/2 flex-col items-center gap-1">
+        <div className="pointer-events-none absolute left-1/2 z-[5] flex -translate-x-1/2 flex-col items-center gap-1" style={{ bottom: "calc(0.25rem + env(safe-area-inset-bottom))" }}>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5">
             <Bar value={hud.hp} max={20} color="linear-gradient(#ff5a5a,#c01818)" icon="❤️" />
             <Bar value={hud.hunger} max={20} color="linear-gradient(#f0a040,#a05010)" icon="🍖" />
@@ -471,7 +474,7 @@ export default function GameView({ config, onExit }: { config: GameConfig; onExi
       {/* touch action buttons */}
       {touch && !menuOpen && !invOpen && !chatOpen && hud && !hud.dead && (
         <>
-          <div className="absolute bottom-6 right-5 z-[6]">
+          <div className="absolute z-[6]" style={{ bottom: "calc(1.5rem + env(safe-area-inset-bottom))", right: "calc(1.25rem + env(safe-area-inset-right))" }}>
             <TouchBtn
               className="h-24 w-24 text-3xl"
               onDown={() => {
@@ -486,7 +489,7 @@ export default function GameView({ config, onExit }: { config: GameConfig; onExi
               ⚔️
             </TouchBtn>
           </div>
-          <div className="absolute bottom-[110px] right-[118px] z-[6]">
+          <div className="absolute z-[6]" style={{ bottom: "calc(110px + env(safe-area-inset-bottom))", right: "calc(118px + env(safe-area-inset-right))" }}>
             <TouchBtn
               className="h-16 w-16 text-2xl"
               onDown={() => {
@@ -504,7 +507,7 @@ export default function GameView({ config, onExit }: { config: GameConfig; onExi
               ✋
             </TouchBtn>
           </div>
-          <div className="absolute bottom-[130px] right-6 z-[6]">
+          <div className="absolute z-[6]" style={{ bottom: "calc(130px + env(safe-area-inset-bottom))", right: "calc(1.5rem + env(safe-area-inset-right))" }}>
             <TouchBtn
               className="h-16 w-16 text-2xl"
               onDown={() => {
@@ -519,7 +522,7 @@ export default function GameView({ config, onExit }: { config: GameConfig; onExi
               ⬆️
             </TouchBtn>
           </div>
-          <div className="absolute bottom-6 right-[130px] z-[6]">
+          <div className="absolute z-[6]" style={{ bottom: "calc(1.5rem + env(safe-area-inset-bottom))", right: "calc(130px + env(safe-area-inset-right))" }}>
             <TouchBtn
               className="h-12 w-12 text-lg"
               onDown={() => {
